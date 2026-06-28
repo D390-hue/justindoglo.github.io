@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justin Doglo · Technicien Support IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#0D1F3C; --navy2:#162D56; --blue:#1A6EBD; --cyan:#00B4CC;
+      --bg:#F4F7FB; --bg2:#E8EDF5; --white:#FFFFFF;
+      --text:#1A1D27; --muted:#5C6478; --border:#D1D9E6; --radius:10px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+
+    nav{position:sticky;top:0;z-index:100;background:rgba(13,31,60,0.97);backdrop-filter:blur(10px);
+      padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:58px;
+      border-bottom:1px solid rgba(255,255,255,0.08);}
+    .nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:#fff;}
+    .nav-logo span{color:var(--cyan);}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color .2s;}
+    .nav-links a:hover{color:var(--cyan);}
+
+    .hero{background:var(--navy);min-height:92vh;display:flex;align-items:center;justify-content:center;
+      padding:80px 5% 60px;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse 60% 50% at 80% 20%,rgba(0,180,204,0.07) 0%,transparent 70%),
+                 radial-gradient(ellipse 40% 40% at 10% 80%,rgba(26,110,189,0.09) 0%,transparent 60%);
+      pointer-events:none;}
+    .hero-inner{max-width:940px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+
+    .ticket-console{background:#0a1628;border:1px solid rgba(0,180,204,0.25);border-radius:14px;
+      overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:0.78rem;}
+    .ticket-bar{background:#0e1e38;padding:10px 16px;display:flex;align-items:center;gap:8px;
+      border-bottom:1px solid rgba(255,255,255,0.06);}
+    .ticket-bar span{font-family:'Inter',sans-serif;font-size:0.72rem;color:rgba(255,255,255,0.45);}
+    .dot{width:10px;height:10px;border-radius:50%;}
+    .dot-r{background:#ff5f57;}.dot-y{background:#febc2e;}.dot-g{background:#28c840;}
+    .ticket-body{padding:20px;line-height:2.1;}
+    .t-muted{color:rgba(255,255,255,0.2);} .t-label{color:rgba(0,180,204,0.7);}
+    .t-val{color:#e8f1ff;} .t-status{color:#28c840;font-weight:500;} .t-cyan{color:var(--cyan);}
+    .cursor{display:inline-block;width:7px;height:1em;background:var(--cyan);vertical-align:text-bottom;
+      animation:blink 1s step-end infinite;}
+    @keyframes blink{50%{opacity:0;}}
+
+    .hero-text{color:#fff;}
+    .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,180,204,0.12);
+      border:1px solid rgba(0,180,204,0.3);color:var(--cyan);font-size:0.78rem;font-weight:600;
+      letter-spacing:0.08em;padding:5px 14px;border-radius:100px;margin-bottom:24px;text-transform:uppercase;}
+    .hero-tag::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
+      background:var(--cyan);animation:pulse 2s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+    .hero-name{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);
+      font-weight:700;line-height:1.1;margin-bottom:12px;letter-spacing:-0.02em;}
+    .hero-name span{color:var(--cyan);}
+    .hero-title{font-size:1.05rem;color:rgba(255,255,255,0.65);margin-bottom:28px;}
+    .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;}
+    .chip{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+      color:rgba(255,255,255,0.75);font-size:0.78rem;font-weight:500;padding:5px 12px;border-radius:6px;}
+    .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+    .btn-primary{background:var(--cyan);color:var(--navy);font-weight:700;font-size:0.88rem;
+      padding:12px 26px;border-radius:var(--radius);text-decoration:none;transition:opacity .2s,transform .15s;}
+    .btn-primary:hover{opacity:.88;transform:translateY(-1px);}
+    .btn-ghost{background:transparent;color:rgba(255,255,255,0.8);font-weight:600;font-size:0.88rem;
+      padding:12px 26px;border-radius:var(--radius);text-decoration:none;
+      border:1px solid rgba(255,255,255,0.2);transition:border-color .2s,color .2s;}
+    .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+
+    section{padding:80px 5%;}
+    .section-inner{max-width:940px;margin:0 auto;}
+    .section-label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:500;
+      color:var(--cyan);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;}
+    .section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,2.8vw,2.1rem);
+      font-weight:700;color:var(--navy);margin-bottom:12px;letter-spacing:-0.02em;}
+    .section-lead{color:var(--muted);font-size:1rem;margin-bottom:48px;max-width:560px;}
+
+    #about{background:var(--white);}
+    .about-grid{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start;}
+    .about-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;}
+    .avatar{width:80px;height:80px;border-radius:50%;background:var(--navy);margin:0 auto 16px;
+      display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;
+      font-size:1.8rem;font-weight:700;color:var(--cyan);}
+    .about-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:4px;}
+    .about-card p{font-size:0.82rem;color:var(--muted);margin-bottom:20px;}
+    .info-row{display:flex;justify-content:space-between;font-size:0.8rem;padding:7px 0;
+      border-bottom:1px solid var(--border);color:var(--muted);}
+    .info-row span:last-child{color:var(--text);font-weight:500;}
+    .about-text p{color:var(--muted);margin-bottom:16px;line-height:1.8;}
+    .about-text p strong{color:var(--navy);font-weight:600;}
+    .stat-row{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap;}
+    .stat-n{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;color:var(--navy);line-height:1;}
+    .stat-n span{color:var(--cyan);}
+    .stat-l{font-size:0.78rem;color:var(--muted);margin-top:4px;}
+
+    #skills{background:var(--bg);}
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+    .skill-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px;}
+    .skill-card-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+    .skill-icon{width:40px;height:40px;border-radius:10px;background:var(--navy);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .skill-icon svg{width:20px;height:20px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+    .skill-card-head h3{font-family:'Space Grotesk',sans-serif;font-size:0.95rem;font-weight:700;color:var(--navy);}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:7px;}
+    .stag{background:var(--bg);color:var(--navy);font-size:0.76rem;font-weight:500;
+      padding:4px 11px;border-radius:6px;border:1px solid var(--border);}
+    .stag.hi{background:rgba(0,180,204,0.1);color:#0077A8;border-color:rgba(0,180,204,0.3);}
+
+    #experience{background:var(--white);}
+    .exp-card{background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--cyan);
+      border-radius:14px;padding:32px;margin-bottom:20px;}
+    .exp-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:20px;}
+    .exp-role{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:4px;}
+    .exp-company{font-size:0.85rem;color:var(--blue);font-weight:600;}
+    .exp-badge{background:var(--navy);color:var(--cyan);font-family:'JetBrains Mono',monospace;
+      font-size:0.72rem;font-weight:500;padding:5px 12px;border-radius:6px;white-space:nowrap;}
+    .exp-list{list-style:none;}
+    .exp-list li{display:flex;gap:10px;font-size:0.9rem;color:var(--muted);padding:6px 0;
+      border-bottom:1px solid var(--border);line-height:1.55;}
+    .exp-list li:last-child{border-bottom:none;}
+    .exp-list li::before{content:'▹';color:var(--cyan);flex-shrink:0;margin-top:1px;}
+    .proj-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:12px;}
+    .proj-card h4{font-family:'Space Grotesk',sans-serif;font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+    .proj-card p{font-size:0.85rem;color:var(--muted);line-height:1.6;}
+
+    #certifications{background:var(--bg);}
+    .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+    .cert-card{background:var(--white);border:1px solid var(--border);border-radius:14px;
+      padding:22px;display:flex;flex-direction:column;gap:10px;}
+    .cert-logo{width:44px;height:44px;border-radius:10px;background:#1a4484;
+      display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;
+      font-size:0.7rem;font-weight:700;color:#fff;letter-spacing:0.05em;}
+    .cert-card h4{font-family:'Space Grotesk',sans-serif;font-size:0.88rem;font-weight:700;color:var(--navy);}
+    .cert-issuer{font-size:0.76rem;color:var(--muted);}
+    .cert-status{font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:100px;align-self:flex-start;}
+    .cert-status.done{background:rgba(0,180,204,0.12);color:#007b8c;}
+    .cert-status.ongoing{background:rgba(250,175,0,0.12);color:#8c6900;}
+
+    #education{background:var(--white);}
+    .edu-timeline{position:relative;padding-left:28px;}
+    .edu-timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;
+      background:linear-gradient(to bottom,var(--cyan),var(--blue));border-radius:2px;}
+    .edu-item{position:relative;margin-bottom:32px;}
+    .edu-item::before{content:'';position:absolute;left:-23px;top:6px;width:10px;height:10px;
+      border-radius:50%;background:var(--cyan);border:2px solid var(--white);box-shadow:0 0 0 2px var(--cyan);}
+    .edu-item h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:4px;}
+    .edu-school{font-size:0.85rem;color:var(--blue);font-weight:600;}
+    .edu-period{font-size:0.78rem;color:var(--muted);margin-top:4px;}
+
+    #contact{background:var(--navy);}
+    #contact .section-title{color:#fff;}
+    #contact .section-lead{color:rgba(255,255,255,0.5);}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+    .contact-item{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+    .contact-icon{width:44px;height:44px;border-radius:10px;background:rgba(0,180,204,0.12);
+      border:1px solid rgba(0,180,204,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .contact-icon svg{width:20px;height:20px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+    .contact-label{font-size:0.75rem;color:rgba(255,255,255,0.4);margin-bottom:3px;}
+    .contact-val{font-size:0.95rem;font-weight:600;color:#fff;}
+    .contact-val a{color:var(--cyan);text-decoration:none;}
+    .contact-val a:hover{text-decoration:underline;}
+    .github-block{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
+      border-radius:14px;padding:28px;}
+    .github-block h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px;}
+    .github-block p{font-size:0.85rem;color:rgba(255,255,255,0.5);margin-bottom:20px;line-height:1.6;}
+    .btn-github{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);
+      font-weight:700;font-size:0.88rem;padding:12px 22px;border-radius:var(--radius);
+      text-decoration:none;transition:opacity .2s;}
+    .btn-github:hover{opacity:.85;}
+    .btn-github svg{width:20px;height:20px;fill:var(--navy);}
+
+    footer{background:#070f1d;color:rgba(255,255,255,0.3);text-align:center;padding:24px 5%;font-size:0.78rem;}
+    footer span{color:var(--cyan);}
+
+    @media(max-width:768px){
+      .hero-inner{grid-template-columns:1fr;gap:40px;}
+      .about-grid{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:1fr;}
+      .nav-links{gap:1.2rem;}
+      section{padding:60px 4%;}
+    }
+    @media(max-width:520px){.nav-links{display:none;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Justin<span>.</span>Doglo</div>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">Disponible · Meknès, Maroc</div>
+      <h1 class="hero-name">DOGLO<br>Koami <span>Justin</span></h1>
+      <p class="hero-title">Technicien Support IT — Helpdesk N1, N2 &amp; N3</p>
+      <div class="hero-chips">
+        <span class="chip">Active Directory</span>
+        <span class="chip">Microsoft 365</span>
+        <span class="chip">GLPI</span>
+        <span class="chip">Cisco</span>
+        <span class="chip">Kali Linux</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Me contacter</a>
+        <a href="https://github.com/justindoglo" target="_blank" class="btn-ghost">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="ticket-console">
+      <div class="ticket-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span style="margin-left:8px;">GLPI · Ticket #IT-2025-001</span>
+      </div>
+      <div class="ticket-body">
+        <div><span class="t-muted">─────────────────────────</span></div>
+        <div><span class="t-label">TICKET_ID  </span><span class="t-val">IT-2025-001</span></div>
+        <div><span class="t-label">TYPE       </span><span class="t-val">Recrutement</span></div>
+        <div><span class="t-label">PRIORITÉ   </span><span class="t-cyan">🔴 URGENT</span></div>
+        <div><span class="t-muted">─────────────────────────</span></div>
+        <div><span class="t-label">NOM        </span><span class="t-val">Doglo Koami Justin</span></div>
+        <div><span class="t-label">RÔLE       </span><span class="t-val">Support IT N1/N2/N3</span></div>
+        <div><span class="t-label">LOCALITÉ   </span><span class="t-val">Meknès, Maroc</span></div>
+        <div><span class="t-muted">─────────────────────────</span></div>
+        <div><span class="t-label">AD/M365    </span><span class="t-status">✔  Maîtrisé</span></div>
+        <div><span class="t-label">GLPI       </span><span class="t-status">✔  Maîtrisé</span></div>
+        <div><span class="t-label">HELPDESK   </span><span class="t-status">✔  N1 · N2 · N3</span></div>
+        <div><span class="t-muted">─────────────────────────</span></div>
+        <div><span class="t-label">STATUT     </span><span class="t-status">● DISPONIBLE</span><span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">// 01 · profil</div>
+    <h2 class="section-title">À propos de moi</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="avatar">JD</div>
+        <h3>Justin Doglo</h3>
+        <p>Technicien Support IT</p>
+        <div>
+          <div class="info-row"><span>Formation</span><span>BAC+3 ISI</span></div>
+          <div class="info-row"><span>École</span><span>SUPMTI Meknès</span></div>
+          <div class="info-row"><span>Ville</span><span>Meknès, Maroc</span></div>
+          <div class="info-row"><span>Langues</span><span>FR · EN · Ewe</span></div>
+          <div class="info-row"><span>Statut</span><span style="color:#009B77;font-weight:700;">Disponible</span></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>Diplômé en <strong>ingénierie des systèmes informatiques</strong> de SUPMTI Meknès, je me spécialise dans le support utilisateurs et l'administration des environnements Windows/Linux en entreprise.</p>
+        <p>Mon stage à <strong>INELCIA Meknès</strong> m'a permis d'acquérir une expérience concrète sur <strong>Active Directory</strong>, <strong>Microsoft 365</strong> et <strong>GLPI</strong>, en gérant des incidents quotidiens et des comptes utilisateurs.</p>
+        <p>Passionné de cybersécurité, je contribue à des projets open-source (IDS Snort, Scapy) et maintiens une veille active sur les protocoles réseau. Je cherche à rejoindre une équipe IT pour contribuer à la qualité de service.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="stat-n">3<span>+</span></div><div class="stat-l">ans de formation IT</div></div>
+          <div class="stat"><div class="stat-n">N1<span>→</span>N3</div><div class="stat-l">Niveaux Helpdesk</div></div>
+          <div class="stat"><div class="stat-n">4<span>+</span></div><div class="stat-l">Certifications Cisco</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">// 02 · compétences</div>
+    <h2 class="section-title">Compétences techniques</h2>
+    <p class="section-lead">Un socle solide en support IT, administration systèmes et sécurité réseau.</p>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-card-head">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h10M7 12h6"/></svg></div>
+          <h3>Support &amp; Helpdesk</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag hi">Helpdesk N1</span><span class="stag hi">Helpdesk N2</span>
+          <span class="stag hi">Helpdesk N3</span><span class="stag hi">GLPI</span>
+          <span class="stag">Ticketing</span><span class="stag">Diagnostic</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-head">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <h3>Active Directory &amp; M365</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag hi">Active Directory</span><span class="stag hi">Microsoft 365</span>
+          <span class="stag hi">Exchange</span><span class="stag">Teams</span>
+          <span class="stag">OneDrive</span><span class="stag">GPO</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-head">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h3>Systèmes &amp; Réseaux</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag hi">Windows</span><span class="stag hi">Linux</span>
+          <span class="stag hi">Cisco Packet Tracer</span><span class="stag">TCP/IP</span>
+          <span class="stag">DNS / DHCP</span><span class="stag">SSH / HTTP</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-head">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Cybersécurité</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag hi">Kali Linux</span><span class="stag hi">Snort IDS</span>
+          <span class="stag">Nmap</span><span class="stag">Scapy</span><span class="stag">Ethical Hacking</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-head">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3>Développement &amp; Data</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag hi">Python</span><span class="stag hi">SQL</span>
+          <span class="stag">HTML / CSS</span><span class="stag">JavaScript</span>
+          <span class="stag">PHP / Laravel</span><span class="stag">C</span><span class="stag">R</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-head">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <h3>Langues</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag hi">Français — Professionnel</span>
+          <span class="stag hi">Anglais — Professionnel</span>
+          <span class="stag">Ewe — Maternel</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">// 03 · expérience</div>
+    <h2 class="section-title">Parcours professionnel</h2>
+    <p class="section-lead">Expérience acquise en entreprise et projets techniques.</p>
+
+    <div class="exp-card">
+      <div class="exp-head">
+        <div>
+          <div class="exp-role">Technicien Support IT — Helpdesk N1 / N2</div>
+          <div class="exp-company">INELCIA Meknès</div>
+        </div>
+        <div class="exp-badge">Juin – Août 2025</div>
+      </div>
+      <ul class="exp-list">
+        <li>Support utilisateurs niveau 1 et 2 : diagnostic et résolution d'incidents matériels et logiciels.</li>
+        <li>Gestion des comptes et habilitations sous Active Directory — création, modification, réinitialisation de mots de passe, droits d'accès.</li>
+        <li>Administration de Microsoft 365 (Exchange, Teams, OneDrive) : gestion des comptes, licences et accès utilisateurs.</li>
+        <li>Suivi des tickets d'incidents et de demandes via GLPI : qualification, priorisation et clôture.</li>
+        <li>Installation, configuration et maintenance des postes de travail et équipements réseau.</li>
+      </ul>
+    </div>
+
+    <div class="proj-card">
+      <h4>🎓 Projet de fin d'études — Réseau SDN sécurisé</h4>
+      <p>Conception et implémentation d'une architecture Software-Defined Networking (SDN) intégrant des mécanismes de sécurité avancés. Simulation sur Cisco Packet Tracer avec segmentation et contrôle d'accès.</p>
+    </div>
+
+    <div class="proj-card">
+      <h4>⚙️ Contributions open-source — IDS Snort &amp; Scapy</h4>
+      <p>Développement de scripts de détection d'intrusion et d'analyse de trafic réseau publiés sur GitHub. Veille technique active sur TCP/IP, HTTP, SSH et DNS.</p>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-label">// 04 · certifications</div>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-lead">Parcours de certification Cisco Networking Academy.</p>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-logo">CISCO</div>
+        <h4>Introduction à la Cybersécurité</h4>
+        <div class="cert-issuer">Cisco Networking Academy</div>
+        <div class="cert-status done">✔ Obtenue — déc. 2024</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">CISCO</div>
+        <h4>IT Customer Support</h4>
+        <div class="cert-issuer">Cisco Networking Academy</div>
+        <div class="cert-status ongoing">⏳ En cours — 87%</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">CISCO</div>
+        <h4>Fondamentaux Linux</h4>
+        <div class="cert-issuer">Cisco Networking Academy</div>
+        <div class="cert-status ongoing">⏳ En cours — 60%</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">CISCO</div>
+        <h4>Ethical Hacker</h4>
+        <div class="cert-issuer">Cisco Networking Academy</div>
+        <div class="cert-status ongoing">⏳ En cours — 40%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">// 05 · formation</div>
+    <h2 class="section-title">Formation académique</h2>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <h3>Licence en Ingénierie des Systèmes Informatiques (ISI)</h3>
+        <div class="edu-school">SUPMTI Meknès</div>
+        <div class="edu-period">2022 — 2025</div>
+      </div>
+      <div class="edu-item">
+        <h3>BAC+2 en Mathématiques</h3>
+        <div class="edu-school">Université de Lomé, Togo</div>
+        <div class="edu-period">2020 — 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">// 06 · contact</div>
+    <h2 class="section-title">Contactez-moi</h2>
+    <p class="section-lead">Disponible pour un poste IT Support / Helpdesk au Maroc ou à l'international.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div><div class="contact-label">Téléphone</div><div class="contact-val">+212 642 85 79 90</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="contact-label">Email</div><div class="contact-val"><a href="mailto:doglojustin5@gmail.com">doglojustin5@gmail.com</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="contact-label">Localisation</div><div class="contact-val">Meknès, Maroc</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div><div class="contact-label">LinkedIn</div><div class="contact-val"><a href="https://linkedin.com/in/justindoglo" target="_blank">linkedin.com/in/justindoglo</a></div></div>
+        </div>
+      </div>
+      <div class="github-block">
+        <h3>Mes projets sur GitHub</h3>
+        <p>Scripts IDS Snort, analyseurs réseau Scapy, et projets académiques en Python, SQL et sécurité réseau. Contributions open-source régulières.</p>
+        <a href="https://github.com/justindoglo" target="_blank" class="btn-github">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          github.com/justindoglo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>DOGLO Koami Justin</span> · Technicien Support IT · Meknès, Maroc</p>
+</footer>
+
+</body>
+</html>
